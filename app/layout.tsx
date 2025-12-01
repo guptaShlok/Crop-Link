@@ -1,12 +1,13 @@
-import type React from "react"
-import type { Metadata } from "next"
-import "./globals.css"
-import ClientLayout from "./ClientLayout"
+import type React from "react";
+import type { Metadata } from "next";
+import "./globals.css";
+import ClientLayout from "./ClientLayout";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "CROP LINK - Agricultural IoT Monitoring Dashboard",
-  description: "Real-time monitoring of agricultural sensors with LoRa technology for rural farms",
-  generator: "v0.app",
+  description:
+    "Real-time monitoring of agricultural sensors with LoRa technology for rural farms",
   icons: {
     icon: [
       {
@@ -19,12 +20,17 @@ export const metadata: Metadata = {
       },
     ],
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
-  return <ClientLayout>{children}</ClientLayout>
+  return (
+    <ClientLayout>
+      <Analytics />
+      {children}
+    </ClientLayout>
+  );
 }
